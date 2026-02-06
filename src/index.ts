@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import dotenv from "dotenv";
 dotenv.config();
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -92,14 +93,13 @@ export default function createStatelessServer({
   return server.server;
 }
 
+// Default to stdio transport
 (() => {
-  if (argv.find((flag) => flag === "--local")) {
-    createStatelessServer({
-      config: {
-        clockifyApiToken: process.env.CLOCKIFY_API_TOKEN as string,
-      },
-    });
-    const transport = new StdioServerTransport();
-    server.connect(transport);
-  }
+  createStatelessServer({
+    config: {
+      clockifyApiToken: process.env.CLOCKIFY_API_TOKEN as string,
+    },
+  });
+  const transport = new StdioServerTransport();
+  server.connect(transport);
 })();
